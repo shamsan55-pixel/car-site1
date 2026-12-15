@@ -1,0 +1,116 @@
+/*
+ * HENA CARS V4 — refinement layer, loaded after each page's stylesheet.
+ * Polish only: it keeps every page's palette, type and layout and adds the finishing the V1 code
+ * lacked. One easing curve and three durations for all motion; hover effects only on devices that
+ * hover; every movement switched off under prefers-reduced-motion (core.css also clamps durations).
+ */
+:root {
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --t-fast: 0.16s;
+  --t-mid: 0.26s;
+  --t-slow: 0.6s;
+}
+
+/* Shared gutters for the narrower screens (all pages; desktop gutters unchanged) */
+@media (max-width: 1099.98px) { :root, .site-head { --gut: 32px; } }
+@media (max-width: 599.98px) { :root, .site-head { --gut: 20px; } }
+
+/* ---------- Typography finishing (no content change) ---------- */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption, blockquote { text-wrap: pretty; }
+/* Arabic is never tracked (letter-spacing breaks the joins); Latin brand words keep theirs */
+[data-page="advisor"] .sec h2, [data-page="advisor"] .res-head h2, [data-page="market"] .sec h2 { letter-spacing: 0; }
+::selection { background: rgb(198 161 91 / 0.35); color: inherit; }
+[data-page="market"] ::selection { background: rgb(31 75 180 / 0.2); }
+[data-page="advisor"] ::selection { background: rgb(11 110 110 / 0.2); }
+
+/* ---------- Focus: a ring with at least 3:1 against the surface it sits on ---------- */
+/* Concept A used champagne (2.3:1 on paper). Lacquer on light surfaces, champagne on dark ones. */
+body[data-page="home"] { --focus: #10302a; }
+[data-page="home"] .cover, [data-page="home"] .showcase, [data-page="home"] .visual,
+[data-page="home"] .lens-dark, [data-page="home"] .foot--dark, [data-page="home"] .premium { --focus: #c6a15b; }
+:focus-visible { outline-width: 2px; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { border-radius: 2px; }
+
+/* ---------- State transitions on every link and control (named properties only) ---------- */
+a, button, input, select, textarea, summary, [role="tab"] {
+  transition-property: color, background-color, border-color, box-shadow, text-decoration-color, opacity, transform;
+  transition-duration: var(--t-fast);
+  transition-timing-function: var(--ease);
+}
+button:active:not(:disabled) { transform: translateY(1px); }
+
+/* Title underlines fade in instead of snapping (A and B editorial lists, C cards) */
+.story-link .st-title, .story-link .td-title, .story-link h4, .story-link h3, .pg-row h3, .bl-car, .pop-list button,
+.now-item button, .wire-t, .pl-car, .nf-lead h3 button, .nf-row h3 button, .ln h3 button, .an h3 button,
+.mv-head button, .nw h3 button, .pulse-list .pl-t, .lens-related button {
+  text-decoration-line: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1px; text-underline-offset: 6px;
+  transition: text-decoration-color var(--t-mid) var(--ease), color var(--t-fast) var(--ease);
+}
+
+/* ---------- Image crops and the hover zoom (inside the crop; the card itself never scales) ---------- */
+.zc { display: block; overflow: hidden; }
+.zc > img { margin: 0; }
+.rc-img, .nw-media, .dr-media { overflow: hidden; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zc > img, .rc-img img, .nw-media img, .dr-media img, .bc img, .sr-car img, .vid-th img, .vs img {
+    transition: transform var(--t-slow) var(--ease);
+    will-change: transform;
+  }
+  .story-link:hover .zc > img, .drive:hover .zc > img, .pg-row:hover .zc > img,
+  .nf-lead:hover .zc > img, .ln:hover .zc > img, .an:hover .zc > img,
+  .rc:hover .rc-img img, .nw:hover .nw-media img, .dr:hover .dr-media img,
+  .bc:hover img, .sr-car:hover img, .vid:hover .vid-th img, .vs:hover img {
+    transform: scale(1.04);
+  }
+}
+.story-link:focus-visible .zc > img { transform: scale(1.04); }
+
+/* ---------- Cards: quiet lift of the border and shadow on hover (C's boxed cards, A's drive cards) ---------- */
+.drive, .rc, .nw, .bc, .dr, .gd, .duel, .band, .il--ad, .ln--ad {
+  transition: border-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease), background-color var(--t-mid) var(--ease);
+}
+@media (hover: hover) {
+  .drive:hover { border-color: #9aa59f; box-shadow: 0 14px 30px rgb(16 48 42 / 0.08); }
+  .rc:hover, .nw:hover, .dr:hover, .duel:hover { border-color: #c2d1dc; box-shadow: 0 16px 36px rgb(20 35 45 / 0.08); }
+}
+
+/* ---------- Carousels ---------- */
+.cover-slide { transition-timing-function: var(--ease); }
+.drives-rail { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .drives-rail { scroll-behavior: auto; }
+  .cover-slide img { transform: none !important; transition: none !important; }
+}
+
+/* ---------- One entrance per page: the opening copy settles in once ---------- */
+@keyframes v4-rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-page="home"] .cover-slide.is-on .cover-copy { animation: v4-rise 0.8s var(--ease) 0.08s both; }
+  [data-page="market"] .lead > :first-child { animation: v4-rise 0.7s var(--ease) both; }
+  [data-page="advisor"] .adv-grid > :first-child { animation: v4-rise 0.7s var(--ease) both; }
+}
+
+/* ---------- Touch: no 300ms delay, no blue flash ---------- */
+a, button, input, select, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Target size (WCAG 2.2 AA, 24 x 24 minimum) ---------- */
+.res-understood .chip button { width: 26px; height: 26px; }
+.ex-signals li button { min-height: 28px; padding-block: 2px; }
+
+/* ---------- Focus fixes found by the keyboard pass ---------- */
+[data-page="home"] .sc-bar { --focus: #10302a; }
+.ft-row input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.search input:focus-visible { outline: 2px solid #75561f; outline-offset: 4px; }
+.ex-chart .sig:focus-visible circle { stroke: #fff; stroke-width: 3px; }
+/* Keyboard focus never lands under the bottom sticky ad (market page) */
+html:has(.sticky-ad.is-on) { scroll-padding-bottom: 76px; }
+@media (max-width: 599.98px) { html:has(.sticky-ad.is-on) { scroll-padding-bottom: 120px; } }
+
+/* V4 desktop pass: the ring colour follows the surface in the dark and coloured sections of B and C
+   (blue or teal rings measured 2.3:1 to 2.7:1 there; these measure above 3:1). */
+[data-page="market"] .explorer { --focus: #9db8ff; }
+[data-page="advisor"] .duel-tool, [data-page="advisor"] .showroom, [data-page="advisor"] .guides { --focus: #ffc845; }
+[data-page="market"] .explorer .ex-side { --focus: var(--plate); }
+[data-page="home"] .foot { --focus: #c6a15b; }

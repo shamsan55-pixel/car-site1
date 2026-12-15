@@ -1,0 +1,105 @@
+/*
+ * HENA CARS V4 Final: refinements made in the final round.
+ * Loaded last on every page (after the page's responsive file), so each rule here is a deliberate
+ * override of the V4 base. Every block names the problem it fixes. No content is changed.
+ */
+
+/* ---------- 1. Interaction feedback that does not depend on hover ---------- */
+/* Touch screens: a short press tint on cards and links, since hover never fires there */
+@media (hover: none) {
+  .story-link:active, .drive:active, .rc:active, .nw:active, .bc:active, .dr:active, .gd:active,
+  .nf-lead:active, .nf-row:active, .ln:active, .an:active, .pg-row:active, .ld-row:active {
+    background-color: rgb(15 26 34 / 0.04);
+  }
+  .story-link:active .zc > img, .bc:active img, .rc:active .rc-img img { transform: scale(1.02); transition: transform 0.2s ease; }
+}
+/* Pointer devices: buttons give a slight press (already 1px nudge in refine.css); links with an
+   underline darken their underline on press so a click registers visibly */
+a:active { text-decoration-color: currentColor; }
+
+/* ---------- 2. Home (A) on phones ---------- */
+@media (max-width: 599.98px) {
+  /* Premium ad: its two actions broke over two lines each at 390px; they now share the row evenly */
+  .premium .pr-actions { grid-template-columns: 1fr 1fr; gap: 10px; padding-inline: 20px; padding-bottom: 22px; }
+  .premium .pr-cta { padding: 0 10px; font-size: 15px; white-space: nowrap; height: 48px; }
+  /* Showcase bar: the note and the hide button were squeezed into one 44px line and overlapped
+     the ad label; the bar now wraps, label and button on the first line, note below */
+  .sc-bar { height: auto; flex-wrap: wrap; gap: 4px 12px; padding-block: 8px 10px; line-height: 1.6; }
+  .sc-bar > span:not(.ad-label) { order: 3; flex-basis: 100%; }
+  .sc-close { white-space: nowrap; min-height: 32px; }
+  /* Price guide rows: the price range wrapped word by word; keep each figure whole */
+  .pg-row .num { white-space: nowrap; }
+}
+
+/* ---------- 3. Market (B): price map on phones ---------- */
+/* At 390px the name column was 132px, so names were clipped from their start ("ery Tiggo 4 Pro")
+   and the axis labels piled on top of each other. On phones each row now puts the full name and
+   the monthly change on one line and gives the bar the whole width below it. */
+@media (max-width: 599.98px) {
+  .ladder { --label: 0px; --chg: 0px; padding-top: 40px; }
+  .ld-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 42px; height: auto; min-height: 0; padding-top: 8px; }
+  .ld-name { grid-column: 1; grid-row: 1; white-space: normal; overflow: visible; padding-inline-start: 0; position: relative; z-index: 1; background: linear-gradient(to left, var(--sheet) 70%, transparent); width: fit-content; padding-inline-end: 10px; }
+  .ld-chg { grid-column: 2; grid-row: 1; padding-inline-end: 0; position: relative; z-index: 1; background: var(--sheet); padding-inline-start: 8px; }
+  .ld-track { grid-column: 1 / -1; grid-row: 2; height: 42px; }
+  .ld-bar { top: 8px; margin-top: 0; }
+  .ld-ghost { top: 4px; margin-top: 0; }
+  .ld-price { top: auto; bottom: 2px; font-size: 12px; line-height: 1.4; }
+  /* Axis: every other tick label is enough at this width */
+  .ld-axis span:nth-child(even) em { visibility: hidden; }
+  .ld-budget { top: 26px; }
+}
+
+/* ---------- 4. Advisor (C) ---------- */
+/* Recommendation price: "جنيه" fell to its own line, apart from the figure (two-column cards at 768 and 390) */
+[data-page="advisor"] .rc-price strong { white-space: nowrap; }
+@media (max-width: 599.98px) {
+  /* Browse results: nine full-width cards made a very long column; two per row keeps the
+     photo, name, price and body type of every car, at a size that still reads */
+  .br-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .bc-in { padding: 10px 12px 12px; }
+  .bc-in b { font-size: 15.5px; line-height: 1.4; }
+  .bc-in span { font-size: 13.5px; }
+}
+@media (max-width: 374.98px) {
+  .bc-in b { font-size: 14.5px; }
+}
+
+/* ---------- 5. Touch targets ---------- */
+/* The budget and down-payment sliders were 16px tall: hard to catch with a finger. The track stays
+   the same; the control's hit area grows to 32px. */
+[data-page="market"] input[type="range"] { height: 32px; cursor: pointer; }
+/* Market news wire headlines were 23px tall on phones (just under the 24px minimum) */
+[data-page="market"] .wire-t { min-height: 24px; }
+
+/* ---------- 6. Sticky bottom ad on phones (market) ---------- */
+/* The body keeps 56px below the footer for the ad, which is right on desktop (57px) but the ad is
+   114–125px tall on phones, so it covered the footer links, also when they took keyboard focus. */
+@media (max-width: 599.98px) {
+  body[data-page="market"].has-sticky { padding-bottom: 132px; }
+  html:has(body[data-page="market"] .sticky-ad.is-on) { scroll-padding-bottom: 132px; }
+}
+
+/* ---------- 7. Comparison window on phones (advisor) ---------- */
+/* At 390px the window kept its 36px side padding inside a 32px margin, so the comparison table had
+   about 250px, and the two «احجز تجربة …» buttons broke onto two lines and were cut off by their
+   fixed height. On phones the window uses more of the width and the buttons stack, full width. */
+@media (max-width: 599.98px) {
+  .h-modal--duel .h-modal-panel { width: calc(100vw - 24px); padding: 52px 16px 20px; max-height: calc(100dvh - 24px); }
+  .h-modal--duel .dm-head { gap: 12px; }
+  .h-modal--duel .dm-car h3 { font-size: 18px; }
+  .h-modal--duel .dm-table td { padding: 8px 6px; }
+  .h-modal--duel .dm-actions { grid-template-columns: 1fr !important; gap: 10px; }
+  .h-modal--duel .dm-actions .btn-solid { height: auto; min-height: 48px; padding-block: 10px; line-height: 1.4; }
+}
+
+/* ---------- 8. Lead forms (all three pages) ---------- */
+/* The two-column form grid used plain 1fr tracks, so on phones the inputs' own minimum width pushed
+   the second column out of the window (the phone number and governorate fields were cut off and the
+   window scrolled sideways). Tracks may now shrink, and below 480px the fields stack. */
+.lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lead-grid .f input, .lead-grid .f select { width: 100%; min-width: 0; }
+@media (max-width: 479.98px) {
+  .lead-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .h-modal-panel:has(.lead-form) { width: calc(100vw - 24px); padding-inline: 20px; }
+  .lead-submit { width: 100%; }
+}

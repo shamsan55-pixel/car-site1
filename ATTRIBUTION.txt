@@ -1,0 +1,58 @@
+# Asset attribution
+
+All assets in this demo are stored locally so the presentation works without an internet connection.
+
+## Fonts
+
+All fonts are from Google Fonts and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Only the Arabic and Latin subsets are included, in `shared/fonts/`.
+
+| Family | Designer / foundry | Used in |
+|---|---|---|
+| Reem Kufi | Khaled Hosny, Santiago Orozco | Concept A display type |
+| Noto Naskh Arabic | Google / Monotype | Concept A reading text |
+| Noto Sans Arabic (variable width and weight) | Google / Monotype | Concept B |
+| Readex Pro | Thomas Jockin, Nadine Chahine, Bonnie Shaver-Troup, Santiago Orozco, Héctor Gómez | Concept C, shared logo, demo chrome |
+
+## Photographs
+
+All photographs come from Wikimedia Commons. They were downloaded at a maximum width of 1920 px and are otherwise unmodified (pages crop them visually with CSS). Each image keeps its original license; CC BY and CC BY-SA licenses require the attribution below to travel with the work. For any public or commercial use, re-check each license and replace with official manufacturer press images or licensed photography where needed.
+
+| Local file | Subject in the demo | Original title on Commons | Author | License | Source page |
+|---|---|---|---|---|---|
+| shared/img/arrizo5.jpg | Chery Arrizo 5 | Chery Arrizo5 1.5 GLS 2019 (53214477032).jpg | RL GNZLZ from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Chery_Arrizo5_1.5_GLS_2019_(53214477032).jpg |
+| shared/img/atto3.jpg | BYD Atto 3 | 2025 BYD Atto 3 Premium front.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2025_BYD_Atto_3_Premium_front.jpg |
+| shared/img/austral.jpg | Renault Austral | 2023 Renault Austral 1.2 E-Tech Hybrid techno at Renault Manchester 02.jpg | MoCars | CC0 | https://commons.wikimedia.org/wiki/File:2023_Renault_Austral_1.2_E-Tech_Hybrid_techno_at_Renault_Manchester_02.jpg |
+| shared/img/cairo_bridge.jpg | Nile and bridges, Cairo (night) | Cairo - Nile view from 10th floor of Semiramis InterContinental Hotel Cairo.JPG | Daniel Mayer | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cairo_-_Nile_view_from_10th_floor_of_Semiramis_InterContinental_Hotel_Cairo.JPG |
+| shared/img/cairo_traffic.jpg | Nile and bridges, Cairo (day) | Cairo - Gezira as seen from Garden City with Qasr Al-Nil Bridge in foreground - smog.JPG | Daniel Mayer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cairo_-_Gezira_as_seen_from_Garden_City_with_Qasr_Al-Nil_Bridge_in_foreground_-_smog.JPG |
+| shared/img/car_show.jpg | Motor show stand (Dubai Motor Show) | Nissan GT-R R35 (Dubai Motor Show 2007).jpg | (Black Cat) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Nissan_GT-R_R35_(Dubai_Motor_Show_2007).jpg |
+| shared/img/coolray.jpg | Geely Coolray | Geely Coolray 1.5T Comfort 2022.jpg | RL GNZLZ | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Geely_Coolray_1.5T_Comfort_2022.jpg |
+| shared/img/corolla.jpg | Toyota Corolla | 2021 Toyota Corolla LE, front right, 07-13-2024.jpg | MercurySable99 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_LE,_front_right,_07-13-2024.jpg |
+| shared/img/dashboard.jpg | Modern car interior | 2023 Renault Austral 1.2 E-Tech Hybrid techno at Renault Manchester 03.jpg | MoCars | CC0 | https://commons.wikimedia.org/wiki/File:2023_Renault_Austral_1.2_E-Tech_Hybrid_techno_at_Renault_Manchester_03.jpg |
+| shared/img/desert_road.jpg | Desert road | Al Gesh Road, Sahara - panoramio.jpg | KaiAbuSir | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Al_Gesh_Road,_Sahara_-_panoramio.jpg |
+| shared/img/duster.jpg | Renault Duster (shown: Dacia Duster, same body) | Dacia Duster 2025 Front 1 (cropped).jpg | Mihnea Lazăr | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dacia_Duster_2025_Front_1_(cropped).jpg |
+| shared/img/eado.jpg | Changan Eado Plus | Moscow, red Changan EADO-plus, July 2025 01.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_red_Changan_EADO-plus,_July_2025_01.jpg |
+| shared/img/elantra.jpg | Hyundai Elantra | 2020 Beijing-Hyundai Elantra (front).jpg | User3204 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_Beijing-Hyundai_Elantra_(front).jpg |
+| shared/img/ev_charging.jpg | EV charging station | Borne électrique à sol vert au Mans.jpg | Bibounette clochette | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Borne_%C3%A9lectrique_%C3%A0_sol_vert_au_Mans.jpg |
+| shared/img/jetour_t2.jpg | Jetour T2 | Moscow, Jetour T2, Apr 2026 01.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Jetour_T2,_Apr_2026_01.jpg |
+| shared/img/jetour_x70.jpg | Jetour X70 Plus | Jetour X70 Plus Luxury – f 08032025.jpg | © M 93 | CC BY-SA 3.0 de | https://commons.wikimedia.org/wiki/File:Jetour_X70_Plus_Luxury_%E2%80%93_f_08032025.jpg |
+| shared/img/jolion.jpg | Haval Jolion | 2020 Great Wall Haval Jolion (front).jpg | User3204 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_Great_Wall_Haval_Jolion_(front).jpg |
+| shared/img/mg5.jpg | MG 5 | 2020 SAIC MG 5 (front).jpg | User3204 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020_SAIC_MG_5_(front).jpg |
+| shared/img/mg_zs.jpg | MG ZS | MG ZS Hybrid+ Luxury (II) – f 01012025.jpg | © M 93 | CC BY-SA 3.0 de | https://commons.wikimedia.org/wiki/File:MG_ZS_Hybrid%2B_Luxury_(II)_%E2%80%93_f_01012025.jpg |
+| shared/img/octavia.jpg | Skoda Octavia | 2024 Skoda Octavia LCI.jpg | Balfield | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2024_Skoda_Octavia_LCI.jpg |
+| shared/img/p2008.jpg | Peugeot 2008 | 2024 Peugeot 2008 Active 1.0 T200 (Argentina).jpg | Just a Man | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:2024_Peugeot_2008_Active_1.0_T200_(Argentina).jpg |
+| shared/img/p3008.jpg | Peugeot 3008 | Peugeot 3008 C Sindelfingen 2024 IMG 9196.jpg | Alexander-93 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peugeot_3008_C_Sindelfingen_2024_IMG_9196.jpg |
+| shared/img/qashqai.jpg | Nissan Qashqai | Nissan Qashqai, 2021, in Nissan Global HQ Gallery, front.jpg | Kazyakuruma | CC0 | https://commons.wikimedia.org/wiki/File:Nissan_Qashqai,_2021,_in_Nissan_Global_HQ_Gallery,_front.jpg |
+| shared/img/seal.jpg | BYD Seal | 2025 BYD Seal in Shark Grey, front left, 06-08-2025.jpg | Cutlass | CC0 | https://commons.wikimedia.org/wiki/File:2025_BYD_Seal_in_Shark_Grey,_front_left,_06-08-2025.jpg |
+| shared/img/showroom.jpg | Car showroom | Cornes Aoyama Showroom.JPG | Hatsukari715 | Public domain | https://commons.wikimedia.org/wiki/File:Cornes_Aoyama_Showroom.JPG |
+| shared/img/sportage.jpg | Kia Sportage | 2023 Kia Sportage X-Line AWD, front right, 12-08-2022.jpg | MercurySable99 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Kia_Sportage_X-Line_AWD,_front_right,_12-08-2022.jpg |
+| shared/img/sunny.jpg | Nissan Sunny | Nissan Sunny 2019.jpg | Mohammed Hamad | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nissan_Sunny_2019.jpg |
+| shared/img/tiggo4.jpg | Chery Tiggo 4 Pro | 2024 Chery Tiggo 4 Urban front.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo_4_Urban_front.jpg |
+| shared/img/tiggo7.jpg | Chery Tiggo 7 Pro | 2024 Chery Tiggo7 Pro 290T front.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2024_Chery_Tiggo7_Pro_290T_front.jpg |
+| shared/img/tucson.jpg | Hyundai Tucson | 2021 Hyundai Tucson Ultimate T-GDi MHEV 1.6.jpg | Vauxford | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2021_Hyundai_Tucson_Ultimate_T-GDi_MHEV_1.6.jpg |
+| shared/img/xtrail.jpg | Nissan X-Trail | 2023 Nissan X-Trail Ti front.jpg | LuvsMG481 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Nissan_X-Trail_Ti_front.jpg |
+
+The placeholder drawing `shared/img/placeholder.svg` was made for this project.
+
+## Brands, dealers and advertisers
+
+Car brands and Egyptian dealer names appear only for realism in an internal design demo. Every advertisement is labelled «إعلان توضيحي» and implies no partnership, sponsorship or real offer. Finance, insurance and service advertisers (نيل للتمويل، درع لتأمين السيارات، فيكس برو للصيانة) are fictional. All prices, price changes, ratings, market signals and headlines are illustrative data.

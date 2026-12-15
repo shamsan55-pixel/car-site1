@@ -1,0 +1,104 @@
+/*
+ * HENA CARS V4 — market page (Concept B) across screen sizes.
+ * Desktop (1366 and up) is the reference and is unchanged; every rule sits in a max-width query.
+ * Grids reflow in reading order; no content is removed.
+ */
+
+/* ---------- Small laptop ---------- */
+@media (max-width: 1279.98px) {
+  .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lead > :first-child { grid-column: 1 / -1; }
+  .news-grid, .plog-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; }
+  .ex-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; }
+  .br-list { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+/* ---------- Tablet landscape ---------- */
+@media (max-width: 1099.98px) {
+  .leader { grid-template-columns: 200px 1fr; }
+  .leader img { width: 200px; }
+  .leader-side { grid-column: 1 / -1; padding: 0 20px 16px; justify-content: space-between; }
+  .news-grid, .plog-grid { grid-template-columns: 1fr; }
+  .news-grid .vad, .plog-grid .ctx-ad { position: static; max-width: 560px; }
+  .vad-in { display: grid; grid-template-columns: 180px 1fr; gap: 4px 20px; align-items: start; }
+  .vad-in > .vad-top { grid-column: 1 / -1; }
+  .vad-img { grid-row: span 4; }
+  .ex-grid { grid-template-columns: 1fr; }
+  .ln-grid, .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+  .br-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .calc-in { grid-template-columns: 1fr; gap: 36px; }
+  .an-grid { grid-template-columns: 1fr 1fr; }
+  .an-grid > :first-child { grid-column: 1 / -1; }
+  .ev-row { grid-template-columns: 1fr; gap: 16px; }
+  .ev-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+  .map-tools { gap: 14px 24px; }
+  .seg-filter { flex-wrap: wrap; }
+}
+
+/* ---------- Tablet portrait ---------- */
+@media (max-width: 899.98px) {
+  .sec { flex-wrap: wrap; gap: 16px; }
+  .sec > div { max-width: none; }
+  .news-tabs { flex-wrap: wrap; }
+  .movers-grid { grid-template-columns: 1fr; gap: 40px; }
+  .budget { flex-wrap: wrap; width: 100%; }
+  .budget input { flex: 1 1 200px; width: auto; }
+  .ex-pick select { min-width: 0; width: 100%; }
+  .ex-pick label { flex: 1 1 200px; }
+  .foot-in { grid-template-columns: 1fr; gap: 20px; }
+  .foot nav { flex-wrap: wrap; gap: 10px 20px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 599.98px) {
+  .leader { grid-template-columns: 1fr; gap: 14px; }
+  .leader img { width: 100%; height: 150px; }
+  .leader > :not(img) { padding-inline: 16px; }
+  .leader-side { padding: 0 16px 16px; flex-wrap: wrap; gap: 10px; }
+  .lead { grid-template-columns: 1fr; gap: 32px; padding: 28px 0 48px; }
+  .lead h1 { font-size: 34px; }
+  .index-value strong { font-size: 52px; }
+  .sec h2 { font-size: 27px; }
+  .calc h2 { font-size: 30px; }
+  .map, .movers, .explorer, .segments, .calc, .analysis, .launches { padding: 56px 0; }
+  .nf-lead { grid-template-columns: 1fr; gap: 16px; }
+  .nf-lead h3 { font-size: 23px; }
+  .nf-rows { grid-template-columns: 1fr; }
+  .nf-native { grid-template-columns: 96px 1fr; }
+  .nf-native-img { width: 96px; height: 72px; }
+  .vad-in { grid-template-columns: 1fr; }
+  .vad-img { grid-row: auto; }
+  .ladder { --label: 132px; --chg: 58px; }
+  .ld-row { height: auto; min-height: 40px; }
+  .ld-price { font-size: 13px; }
+  .mv-list li { grid-template-columns: 1fr 96px; gap: 6px 14px; }
+  .mv-spark .spark { width: 96px; }
+  .ex-signals { grid-template-columns: 1fr; }
+  .ln-grid, .sg-grid, .an-grid { grid-template-columns: 1fr; }
+  .br-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc-form { grid-template-columns: 1fr; padding: 20px; }
+  .calc-out { grid-template-columns: 1fr 1fr; }
+  .calc-out > :first-child { grid-column: 1 / -1; }
+  .ev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Bottom sticky ad: compact two-column card, all of its text kept */
+  .b-sticky-in { display: grid; grid-template-columns: 1fr auto; align-items: center; height: auto; padding-block: 8px 10px; gap: 2px 12px; }
+  .b-sticky-in > .ad-label { grid-area: 1 / 1; }
+  .b-sticky-x { grid-area: 1 / 2; justify-self: end; width: 32px; height: 32px; font-size: 19px; }
+  .b-sticky-in b { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; }
+  .b-sticky-in > span:not(.ad-label) { grid-area: 3 / 1; }
+  .b-sticky-cta { grid-area: 3 / 2; margin-inline-start: 0; height: 36px; }
+}
+
+/* Price ladder and price log on phones: the price range moves under its bar; the log table scrolls
+   sideways inside its own labelled region (site.js adds the frame), the page itself never does */
+@media (max-width: 1099.98px) {
+  .plog-grid, .news-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599.98px) {
+  .ld-row { min-height: 50px; }
+  .ld-price { top: auto; bottom: 3px; transform: none; right: 0 !important; left: auto; font-size: 12px; padding-inline: 0; }
+  .ld-bar { margin-top: -10px; }
+}
+.tscroll { position: relative; overflow-x: auto; overscroll-behavior-x: contain; }
+.tscroll:focus-visible { outline: 2px solid var(--plate); outline-offset: 4px; }
+@media (max-width: 599.98px) { .tscroll > table { min-width: 540px; } }

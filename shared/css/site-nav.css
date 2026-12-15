@@ -1,0 +1,153 @@
+/*
+ * HENA CARS V4 Final — site navigation.
+ * 1. Main navigation (Concept A's, unchanged on desktop) as used on the market and advisor pages.
+ * 2. Menu button + drop-down panel that replaces the inline main navigation below 1100px (all pages).
+ * 3. Context strip: the secondary navigation of the market (B) and advisor (C) pages.
+ *    V3 stacked a second full header bar under the main one, at the same weight. V4 makes it a light,
+ *    page-tinted strip: a trail back to the homepage, the page's sections with a live indicator,
+ *    and the page's own tool. Smaller type, no logo, no pill, so the main navigation stays dominant.
+ */
+
+/* ---------- 1. Main navigation on B and C (A tokens scoped to the header) ---------- */
+.site-nav .nav-sep { width: 1px; height: 22px; align-self: center; background: #c9cfc8; }
+.site-head { --lacquer:#10302a; --paper:#f7f8f5; --ink:#16201c; --stone:#5f6a64; --rule:#c9cfc8; --champagne:#c6a15b; --gut: clamp(40px,4.2vw,88px); position:relative; z-index:20; background:var(--paper); border-bottom:1px solid var(--rule); color:var(--ink); font-family:'Noto Naskh Arabic',serif; font-size:18px; line-height:1.8; }
+.site-head-in { width:min(100% - var(--gut)*2,1560px); margin-inline:auto; display:flex; align-items:center; gap:40px; height:78px; }
+.site-head .a-logo { --logo-ink:var(--lacquer); --logo-accent:var(--champagne); }
+.site-head .a-logo .logo-en { font-size:17px; }
+.site-head .site-nav { display:flex; gap:26px; font-family:'Noto Sans Arabic','Noto Naskh Arabic',sans-serif; font-size:16px; font-weight:500; }
+.site-head .site-nav a { text-decoration:none; color:var(--stone); padding:4px 0; }
+.site-head .site-nav a:hover, .site-head .site-nav a[aria-current] { color:var(--ink); box-shadow: inset 0 -2px 0 var(--lacquer); }
+.site-head :focus-visible { outline:2px solid var(--lacquer); outline-offset:3px; }
+
+/* ---------- 2. Menu button and panel (narrow screens) ---------- */
+.nav-toggle { display: none; }
+@media (max-width: 1099.98px) {
+  .site-head-in, .mast-main { position: relative; }
+  /* Without script the navigation simply wraps; with script it folds behind the button */
+  .site-nav { flex-wrap: wrap; row-gap: 4px; }
+  .js .nav-toggle {
+    display: inline-flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto;
+    height: 42px; padding: 0 16px; border: 1px solid #c9cfc8; border-radius: 999px;
+    background: transparent; color: #16201c;
+    font-family: 'Noto Sans Arabic', sans-serif; font-size: 15px; font-weight: 500; line-height: 1;
+  }
+  .js .nav-toggle:hover { border-color: #16201c; }
+  .js .nav-toggle[aria-expanded="true"] { background: #10302a; border-color: #10302a; color: #fff; }
+  .js .nav-toggle:focus-visible { outline: 2px solid #10302a; outline-offset: 3px; }
+  .js .site-nav {
+    display: none; position: absolute; z-index: 650; top: 100%; inset-inline: calc(var(--gut) * -1);
+    flex-direction: column; gap: 0; padding: 6px var(--gut) 18px;
+    background: #f7f8f5; border-block: 1px solid #c9cfc8; box-shadow: 0 18px 32px rgb(16 32 28 / 0.1);
+  }
+  .js .site-nav.is-open { display: flex; }
+  /* The header (z 20) must rise above the sticky context strip (z 600) while its panel is open */
+  .site-head:has(.site-nav.is-open), .mast:has(.site-nav.is-open) { z-index: 700; }
+  .js .site-nav a {
+    display: flex; align-items: center; min-height: 48px; padding: 0; color: #3f4a44;
+    font-size: 17px; box-shadow: none; border-bottom: 1px solid rgb(201 207 200 / 0.6);
+  }
+  .js .site-nav a:hover { color: #16201c; box-shadow: none; }
+  .js .site-nav a[aria-current] { color: #10302a; font-weight: 600; box-shadow: inset -3px 0 0 #10302a; padding-inline-start: 14px; }
+  .js .site-nav .nav-sep { width: auto; height: 0; margin: 10px 0 0; background: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .site-nav.is-open { animation: v4-drop 0.22s var(--ease, cubic-bezier(.22,.61,.36,1)) both; }
+  }
+}
+@keyframes v4-drop { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- 3. Context strip (secondary navigation, B and C) ---------- */
+.ctx {
+  --ctx-h: 52px;
+  position: sticky; top: 0; z-index: 600;
+  background: var(--ctx-bg); border-bottom: 1px solid var(--ctx-line);
+  font-family: var(--sans); line-height: 1.4;
+  transition: box-shadow 0.24s var(--ease, ease), background-color 0.24s var(--ease, ease);
+}
+.ctx[data-page="market"] { --ctx-track: rgb(15 26 34 / 0.055); --ctx-track-line: rgb(15 26 34 / 0.09); --ctx-bg: #e7eaec; --ctx-bg-stuck: rgb(240 242 244 / 0.94); --ctx-line: #cfd5d9; --ctx-accent: var(--plate); --ctx-ink: var(--ink); --ctx-mute: var(--graphite); }
+.ctx[data-page="advisor"] { --ctx-track: rgb(20 35 45 / 0.05); --ctx-track-line: rgb(20 35 45 / 0.08); --ctx-bg: #f2f6fa; --ctx-bg-stuck: rgb(250 252 253 / 0.94); --ctx-line: #dbe4eb; --ctx-accent: var(--teal); --ctx-ink: var(--ink); --ctx-mute: var(--slate); }
+.ctx.is-stuck { background: var(--ctx-bg-stuck); box-shadow: 0 6px 18px rgb(15 26 34 / 0.07); -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px); }
+.ctx-in { display: flex; align-items: center; gap: 20px; height: var(--ctx-h); }
+
+/* Trail: «الرئيسية» › page name */
+.ctx-trail { flex: none; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.ctx-home { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 10px; margin-inline-start: -10px; border-radius: 6px; color: var(--ctx-mute); text-decoration: none; font-weight: 500; }
+.ctx-home:hover { color: var(--ctx-ink); background: rgb(15 26 34 / 0.05); }
+.ctx-chev { color: var(--ctx-mute); opacity: 0.7; }
+.ctx-page { display: inline-flex; align-items: center; gap: 8px; color: var(--ctx-ink); font-weight: 600; font-size: 14.5px; }
+.ctx-page::before { content: ""; width: 7px; height: 7px; background: var(--ctx-accent); border-radius: 1px; }
+.ctx[data-page="advisor"] .ctx-page::before { border-radius: 50%; }
+
+/* Section tabs (V4 Final): a segmented track, a different visual language from the main navigation.
+   The main navigation is plain text with an underline; the page's sections sit together in one tinted
+   track, and the section in view is a raised white surface with a hairline edge and the page's marker
+   (square on B, dot on C, the same mark as in the trail). */
+.ctx-scroll { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.ctx-tabs {
+  display: flex; align-items: center; gap: 2px; max-width: 100%; padding: 3px; border-radius: 10px;
+  background: var(--ctx-track); box-shadow: inset 0 0 0 1px var(--ctx-track-line);
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.ctx-tabs::-webkit-scrollbar { display: none; }
+.ctx-tabs a {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+  border-radius: 7px; font-size: 14px; font-weight: 500; color: var(--ctx-mute); text-decoration: none; white-space: nowrap;
+  transition: color 0.16s var(--ease, ease), background-color 0.16s var(--ease, ease), box-shadow 0.16s var(--ease, ease);
+}
+.ctx-tabs a::before {
+  content: ""; width: 6px; height: 6px; flex: none; border-radius: 1px; background: var(--ctx-accent);
+  display: none;
+}
+.ctx[data-page="advisor"] .ctx-tabs a::before { border-radius: 50%; }
+.ctx-tabs a:hover { color: var(--ctx-ink); background: rgb(255 255 255 / 0.6); }
+.ctx-tabs a[aria-current] { color: var(--ctx-ink); font-weight: 600; background: #fff; box-shadow: 0 0 0 1px var(--ctx-track-line), 0 1px 2px rgb(15 26 34 / 0.08); }
+.ctx-tabs a[aria-current]::before { display: block; }
+@media (hover: none) { .ctx-tabs a:active { background: rgb(255 255 255 / 0.8); } }
+.ctx :focus-visible { outline: 2px solid var(--ctx-accent); outline-offset: 1px; border-radius: 7px; }
+.ctx .ctx-home:focus-visible { outline-offset: 0; border-radius: 6px; }
+
+/* A soft edge shows that more sections continue sideways (only while they do; site.js sets .has-more) */
+.ctx-scroll::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 36px; border-radius: 10px 0 0 10px; background: linear-gradient(to right, var(--ctx-bg), transparent); pointer-events: none; opacity: 0; transition: opacity 0.16s; }
+.ctx-scroll.has-more::after { opacity: 1; }
+.ctx.is-stuck .ctx-scroll::after { background: linear-gradient(to right, var(--ctx-bg-stuck), transparent); }
+
+/* Laptops below 1300 and tablets in landscape: the page name already shows as the active main
+   navigation item, so the trail keeps only «الرئيسية» and the sections get the room */
+@media (max-width: 1299.98px) {
+  .ctx-trail .ctx-chev, .ctx-trail .ctx-page { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1299.98px) {
+  .ctx .ctx-in .finder { width: clamp(200px, 20vw, 250px); }
+  .ctx-tabs a { padding: 0 10px; }
+}
+
+/* The page's own tool keeps its function, at the strip's scale */
+.ctx .finder { flex: none; width: clamp(240px, 22vw, 340px); margin-inline-start: 0; }
+.ctx .finder input { height: 36px; font-size: 14.5px; border-color: #c3cacf; }
+.ctx .finder-list { top: 42px; }
+.ctx .saved { flex: none; margin-inline-start: 0; height: 36px; padding: 0 14px; font-size: 14.5px; }
+
+/* Anchored headings land below the strip */
+html:has(body.has-subnav) { scroll-padding-top: 76px; }
+body.has-subnav .vad, body.has-subnav .vad-c { top: 76px; }
+
+/* Tablet and phone: the trail keeps only the home link's icon; tabs scroll sideways */
+@media (max-width: 899.98px) {
+  .ctx { --ctx-h: 52px; }
+  .ctx-in { gap: 10px; }
+  .ctx-trail .ctx-chev, .ctx-trail .ctx-page { display: none; }
+  .ctx-home { width: 42px; height: 42px; padding: 0; margin: 0; justify-content: center; border: 1px solid var(--ctx-line); background: rgb(255 255 255 / 0.6); }
+  .ctx-home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ctx-tabs { scroll-snap-type: x proximity; scroll-padding-inline: 3px; }
+  .ctx-tabs a { scroll-snap-align: start; height: 36px; padding: 0 12px; }
+  .ctx .finder { width: 190px; }
+  .ctx .saved { padding: 0 12px; font-size: 14px; gap: 8px; }
+  html:has(body.has-subnav) { scroll-padding-top: 72px; }
+}
+@media (max-width: 599.98px) {
+  /* Phones: the price finder gets its own row inside the strip so the tabs keep room */
+  .ctx[data-page="market"] .ctx-in { flex-wrap: wrap; height: auto; row-gap: 0; padding-bottom: 8px; }
+  .ctx[data-page="market"] .ctx-scroll { height: 52px; flex-basis: calc(100% - 52px); }
+  .ctx[data-page="market"] .finder { order: 3; width: 100%; }
+  html:has(body[data-page="market"]) { scroll-padding-top: 120px; }
+  body[data-page="market"].has-subnav .vad { top: 120px; }
+}

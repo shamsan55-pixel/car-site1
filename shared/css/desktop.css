@@ -1,0 +1,77 @@
+/*
+ * HENA CARS V4: desktop and laptop refinements (1366 to 1920).
+ * Each rule answers a problem seen in a screenshot at 1366, 1440 or 1920.
+ * Content, order and colours are unchanged; see PHASE-4-REFINEMENT-REPORT.md section 2.
+ * Loaded after refine.css.
+ */
+
+/* ---------- Shared ---------- */
+
+/* Ad labels: «إعلان توضيحي» and the unit kind broke inside the word in narrow ad cards.
+   Each label now stays on one line; the pair may still wrap between the two labels. */
+.ad-label { flex-wrap: wrap; }
+.ad-label > span { white-space: nowrap; }
+
+/* ---------- Home (Concept A) ---------- */
+
+/* Longread: a floated drop cap cuts the first Arabic word apart (ح | ين) and breaks
+   the letter joining. The first paragraph becomes a lede instead: same words, one step larger. */
+[data-page="home"] .lr-body p:first-child::first-letter { font: inherit; float: none; margin: 0; color: inherit; }
+[data-page="home"] .lr-body p:first-child { font-size: 1.08em; color: var(--ink); }
+
+/* Price chips: a chip broke over two lines inside itself at 1366 (Elantra CN7).
+   A chip now stays whole and the row wraps between chips. */
+[data-page="home"] .pchip { max-width: 100%; }
+@media (min-width: 600px) { [data-page="home"] .pchip { white-space: nowrap; } } /* V4 Final: on phones a long model name may wrap inside its chip instead of widening the page */
+@media (max-width: 1500px) {
+  [data-page="home"] .st-side .pchip { padding: 4px 10px; gap: 6px; font-size: 13.5px; }
+  [data-page="home"] .st-side .pchip .t-up, [data-page="home"] .st-side .pchip .t-down { font-size: 12.5px; }
+}
+
+/* Price guide: the 16-brand list ran 600px tall beside two rows of models, leaving a
+   large empty block. The brands now sit in two columns, so both sides end close together. */
+@media (min-width: 1100px) {
+  [data-page="home"] .pg-body { grid-template-columns: 290px 1fr; }
+  [data-page="home"] .pg-brands { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; position: static; }
+}
+
+@media (min-width: 1100px) and (max-width: 1500px) {
+  [data-page="home"] .pg-row { grid-template-columns: 96px 1fr auto; gap: 14px; }
+  [data-page="home"] .pg-row img { width: 96px; }
+}
+
+/* ---------- Market (Concept B) ---------- */
+
+/* The price-log heading sat 18px under the price map's edge: the section had no top padding. */
+[data-page="market"] .plog { padding-top: 72px; }
+
+/* Brand cards: "من 1.19 مليون" left a lone word on the second line at 1366 and 1440. */
+[data-page="market"] .br span { text-wrap: balance; }
+
+/* EV row: six columns of headlines were three to four lines each at 1366 and 1440.
+   The row title moves above the list, giving the five headlines the full width. */
+@media (max-width: 1599.98px) {
+  [data-page="market"] .ev-row { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* ---------- Advisor (Concept C) ---------- */
+
+/* Hero: the sentence column ended 180px above the market-pulse card at 1366.
+   It now centres against the card, so the hero reads as one balanced band. */
+[data-page="advisor"] .adv-grid { align-items: stretch; }
+[data-page="advisor"] .adv-grid > .adv-in { align-self: center; }
+
+/* Budget bands: "من 900 ألف إلى 1.2 مليون" wrapped in one band only at 1366 and 1440. */
+@media (max-width: 1500px) {
+  [data-page="advisor"] .band b { font-size: 16.5px; }
+}
+
+/* Test drives: images had different heights (wider first column) and each button sat
+   at a different height. Media now share one height and every action sits on the card's base. */
+[data-page="advisor"] .dr-media img { aspect-ratio: auto; height: clamp(170px, 11.5vw, 220px); }
+[data-page="advisor"] .dr-in { display: flex; flex-direction: column; align-items: flex-start; }
+[data-page="advisor"] .dr-in > .btn-solid, [data-page="advisor"] .dr-in > .dr-sp-btns { margin-top: auto; }
+
+/* Guides: the «اقرأ الدليل» links sat at three different heights in one row. */
+[data-page="advisor"] .gd { display: flex; flex-direction: column; align-items: flex-start; }
+[data-page="advisor"] .gd em { margin-top: auto; padding-top: 6px; }

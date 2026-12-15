@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>هينا كارز | مستشار الاختيار: اعرف أي سيارة تناسبك</title>
+  <meta name="description" content="مستشار الاختيار من هينا كارز: اعرف أي سيارة تناسبك، بالبحث أو التصفح أو المقارنة.">
+  <meta name="theme-color" content="#10302a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="هينا كارز HENA CARS">
+  <meta property="og:title" content="هينا كارز | مستشار الاختيار: اعرف أي سيارة تناسبك">
+  <meta property="og:description" content="مستشار الاختيار من هينا كارز: اعرف أي سيارة تناسبك، بالبحث أو التصفح أو المقارنة.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/css/fonts.css">
+  <link rel="stylesheet" href="shared/css/core.css">
+  <link rel="stylesheet" href="pages/advisor/c.css">
+  <link rel="stylesheet" href="shared/css/site-nav.css">
+  <link rel="stylesheet" href="shared/css/refine.css">
+  <link rel="stylesheet" href="shared/css/desktop.css">
+  <link rel="stylesheet" href="pages/advisor/c.responsive.css">
+  <link rel="stylesheet" href="shared/css/final.css">
+</head>
+<body data-concept="c" data-page="advisor" class="has-subnav" id="top">
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="site-head">
+    <div class="site-head-in">
+      <span data-logo="a-logo site-logo" data-href="index.html"></span>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>القائمة</span></button>
+      <nav id="siteNav" class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#today">أخبار اليوم</a>
+        <a href="index.html#industry">الوكلاء والإطلاقات</a>
+        <a href="index.html#stories">القصص</a>
+        <a href="index.html#drives">تجارب القيادة</a>
+        <a href="index.html#ev">كهربائية</a>
+        <a href="index.html#visual">مصوّر</a>
+        <a href="index.html#prices">الأسعار</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="market.html">مؤشر السوق</a>
+        <a href="advisor.html" aria-current="page">مستشار الاختيار</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Secondary navigation (V4): a light context strip. Where you are (trail back to the homepage),
+       the sections of this page with a live indicator, and the page's own tool. Sticky. -->
+  <div class="ctx" id="ctx" data-page="advisor">
+    <div class="wrap ctx-in">
+      <nav class="ctx-trail" aria-label="مسار التصفح">
+        <a class="ctx-home" href="index.html"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>الرئيسية</span></a>
+        <svg class="ctx-chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ctx-page" aria-current="page">مستشار الاختيار</span>
+      </nav>
+      <div class="ctx-scroll">
+        <nav class="ctx-tabs" aria-label="أقسام مستشار الاختيار">
+        <a href="#advisor" aria-current="location">ساعدني أختار</a>
+        <a href="#news">الأخبار</a>
+        <a href="#browse">تصفح السيارات</a>
+        <a href="#compare">قارن</a>
+        <a href="#drives">تجارب القيادة</a>
+        <a href="#guides">أدلة الشراء</a>
+      </nav>
+      </div>
+      <button type="button" class="saved" id="savedBtn" aria-live="polite">المقارنة <bdi class="num" id="savedCount">0</bdi></button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. Advisor: sentence builder + optional free text, never the only way in -->
+    <section class="advisor" id="advisor" aria-labelledby="adv-h">
+      <div class="wrap adv-grid">
+      <div class="adv-in">
+        <h1 id="adv-h" class="sr-only">ساعدني أختار سيارتي</h1>
+        <p class="adv-hello">أهلاً، ما السيارة التي تبحث عنها؟</p>
+        <form class="sentence" id="sentence" aria-label="كوّن طلبك">
+          <span>أبحث عن</span>
+          <label class="sr-only" for="sBody">نوع السيارة</label>
+          <select id="sBody" class="slot"></select>
+          <span>من أجل</span>
+          <label class="sr-only" for="sUse">الاستخدام</label>
+          <select id="sUse" class="slot"></select>
+          <span>بميزانية حتى</span>
+          <label class="sr-only" for="sBudget">الميزانية</label>
+          <select id="sBudget" class="slot"></select>
+        </form>
+        <div class="freetext">
+          <label for="ask" class="ft-label">أو اكتبها بطريقتك</label>
+          <div class="ft-row">
+            <input id="ask" type="text" autocomplete="off" placeholder="مثال: SUV بميزانية 1.5 مليون للعائلة">
+            <button type="button" id="askBtn">اعرض الاقتراحات</button>
+          </div>
+          <p class="ft-try">جرّب: <button type="button" data-try="SUV بميزانية 1.5 مليون للعائلة">SUV بميزانية 1.5 مليون للعائلة</button><button type="button" data-try="أول عربية أوتوماتيك تحت 900 ألف">أول عربية تحت 900 ألف</button><button type="button" data-try="كهربائية للمدينة حتى 2 مليون">كهربائية للمدينة حتى 2 مليون</button><button type="button" data-try="7 مقاعد للسفر">7 مقاعد للسفر</button></p>
+          <p class="ft-note">البحث في هذا العرض يعمل محلياً بقواعد بسيطة لفهم الكلمات الشائعة، وليس ذكاءً اصطناعياً.</p>
+        </div>
+        <nav class="paths" aria-label="طرق أخرى للبدء">
+          <p>لا تريد البحث؟ ابدأ من هنا:</p>
+          <a href="#browse">تصفح حسب الميزانية والفئة</a>
+          <a href="#compare">قارن سيارتين</a>
+          <a href="#drives">شاهد تجارب القيادة</a>
+          <a href="#news">تابع أخبار السيارات</a>
+        </nav>
+      </div>
+      <!-- Market pulse: the news reaches the first screen without competing with the advisor -->
+      <aside class="pulse" aria-labelledby="pulse-h">
+        <h2 id="pulse-h">نبض السوق اليوم</h2>
+        <ol class="pulse-list" id="pulseList"></ol>
+        <a class="pulse-all" href="#news">كل أخبار السيارات</a>
+      </aside>
+      </div>
+    </section>
+
+    <!-- 2. Results -->
+    <section class="results wrap" id="results" aria-labelledby="res-h">
+      <header class="res-head">
+        <div>
+          <h2 id="res-h">اقتراحاتنا لك</h2>
+          <p class="res-understood" id="understood" aria-live="polite"></p>
+        </div>
+        <div class="res-sort" role="group" aria-label="ترتيب النتائج">
+          <button type="button" data-rsort="match" aria-pressed="true">الأنسب</button>
+          <button type="button" data-rsort="price" aria-pressed="false">الأرخص</button>
+          <button type="button" data-rsort="drop" aria-pressed="false">انخفض سعرها</button>
+        </div>
+      </header>
+      <div class="res-grid" id="resGrid"></div>
+      <p class="res-more" id="resMore"></p>
+    </section>
+
+    <!-- 2b. Campaign banner: wide, framed, after the results so it never interrupts the advisor -->
+    <aside class="campaign wrap" id="campaign" aria-label="إعلان"></aside>
+
+    <!-- 2c. Car news, filterable, including news about the cars the visitor is comparing -->
+    <section class="news wrap" id="news" aria-labelledby="nw-h">
+      <header class="sec sec--row">
+        <div><h2 id="nw-h">أخبار السيارات</h2><p>محلية وعالمية، من الوكلاء والمصنعين، والأسعار والإطلاقات. اختر ما يهمك.</p></div>
+      </header>
+      <div class="nw-filters" id="nwFilters" role="group" aria-label="تصفية الأخبار"></div>
+      <div class="nw-grid">
+        <div class="nw-cards" id="nwCards" aria-live="polite"></div>
+        <aside class="vad-c" id="vadC" aria-label="إعلان"></aside>
+      </div>
+    </section>
+
+    <!-- 3. Browse by budget and type -->
+    <section class="browse" id="browse" aria-labelledby="br-h">
+      <div class="wrap">
+        <header class="sec"><h2 id="br-h">تصفح بدون بحث</h2><p>اختر ميزانية، ثم ضيّق الاختيار بالفئة.</p></header>
+        <div class="bands" id="bands" role="tablist" aria-label="نطاقات الميزانية"></div>
+        <div class="types" id="types" role="group" aria-label="الفئة"></div>
+        <div class="br-rail" id="brRail"></div>
+        <div class="brands-c"><h3>أو ابدأ من الماركة</h3><div class="bc-list" id="bcList"></div></div>
+      </div>
+    </section>
+
+    <!-- 4. Ready-made comparisons (one sponsored) + duel tool -->
+    <section class="compare wrap" id="compare" aria-labelledby="cmp-h">
+      <header class="sec"><h2 id="cmp-h">قارن قبل أن تقرر</h2><p>مقارنات يسألنا عنها القراء كثيراً، أو اختر سيارتين بنفسك.</p></header>
+      <div class="duels" id="duels"></div>
+      <div class="duel-tool">
+        <h3>مقارنتك الخاصة</h3>
+        <div class="dt-row">
+          <label>السيارة الأولى <select id="dtA"></select></label>
+          <span class="dt-vs" aria-hidden="true">أم</span>
+          <label>السيارة الثانية <select id="dtB"></select></label>
+          <button type="button" id="dtGo">قارن الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Brand showroom (ad) -->
+    <aside class="showroom" id="showroom" aria-label="إعلان: صالة عرض ماركة"></aside>
+
+    <!-- 6. Test drives (video) -->
+    <section class="drives wrap" id="drives" aria-labelledby="dr-h">
+      <header class="sec"><h2 id="dr-h">جرّبناها لك</h2><p>تجارب قيادة بالفيديو، وبعدها احجز تجربتك أنت عند الوكيل.</p></header>
+      <div class="dr-grid" id="drGrid"></div>
+    </section>
+
+    <!-- 7. Buying guides -->
+    <section class="guides" id="guides" aria-labelledby="gd-h">
+      <div class="wrap">
+        <header class="sec"><h2 id="gd-h">أدلة الشراء</h2><p>إجابات قصيرة عن الأسئلة التي تسبق قرار الشراء.</p></header>
+        <div class="gd-grid" id="gdGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compare tray: modest, dismissible, appears only after the visitor adds a car -->
+  <aside class="tray" id="tray" aria-label="سيارات المقارنة" hidden></aside>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span data-logo="c-logo" data-href="#top"></span>
+      <p>هينا كارز: أخبار السيارات في مصر، ومساعدتك على اختيار سيارتك. نموذج تصميم أولي، وكل الأخبار والأسعار والتقييمات والإعلانات فيه توضيحية.</p>
+      <nav aria-label="روابط التذييل"><a href="#top">كيف نقترح السيارات</a><a href="#top">أعلن معنا</a><a href="#top">تواصل معنا</a></nav>
+    </div>
+  </footer>
+
+  <script src="shared/js/data.js"></script>
+  <script src="shared/js/core.js"></script>
+  <script src="pages/advisor/c.js"></script>
+  <script src="shared/js/site.js"></script>
+</body>
+</html>

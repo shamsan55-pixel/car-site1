@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>هينا كارز | مؤشر السوق: أخبار سوق السيارات وأسعارها في مصر</title>
+  <meta name="description" content="مؤشر السوق من هينا كارز: أخبار سوق السيارات المصرية والعالمية مع حركة الأسعار.">
+  <meta name="theme-color" content="#10302a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="هينا كارز HENA CARS">
+  <meta property="og:title" content="هينا كارز | مؤشر السوق: أخبار سوق السيارات وأسعارها في مصر">
+  <meta property="og:description" content="مؤشر السوق من هينا كارز: أخبار سوق السيارات المصرية والعالمية مع حركة الأسعار.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/css/fonts.css">
+  <link rel="stylesheet" href="shared/css/core.css">
+  <link rel="stylesheet" href="pages/market/b.css">
+  <link rel="stylesheet" href="shared/css/site-nav.css">
+  <link rel="stylesheet" href="shared/css/refine.css">
+  <link rel="stylesheet" href="shared/css/desktop.css">
+  <link rel="stylesheet" href="pages/market/b.responsive.css">
+  <link rel="stylesheet" href="shared/css/final.css">
+</head>
+<body data-concept="b" data-page="market" class="has-subnav" id="top">
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="site-head">
+    <div class="site-head-in">
+      <span data-logo="a-logo site-logo" data-href="index.html"></span>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>القائمة</span></button>
+      <nav id="siteNav" class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#today">أخبار اليوم</a>
+        <a href="index.html#industry">الوكلاء والإطلاقات</a>
+        <a href="index.html#stories">القصص</a>
+        <a href="index.html#drives">تجارب القيادة</a>
+        <a href="index.html#ev">كهربائية</a>
+        <a href="index.html#visual">مصوّر</a>
+        <a href="index.html#prices">الأسعار</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="market.html" aria-current="page">مؤشر السوق</a>
+        <a href="advisor.html">مستشار الاختيار</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Secondary navigation (V4): a light context strip. Where you are (trail back to the homepage),
+       the sections of this page with a live indicator, and the page's own tool. Sticky. -->
+  <div class="ctx" id="ctx" data-page="market">
+    <div class="wrap ctx-in">
+      <nav class="ctx-trail" aria-label="مسار التصفح">
+        <a class="ctx-home" href="index.html"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>الرئيسية</span></a>
+        <svg class="ctx-chev" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ctx-page" aria-current="page">مؤشر السوق</span>
+      </nav>
+      <div class="ctx-scroll">
+        <nav class="ctx-tabs" aria-label="أقسام مؤشر السوق">
+        <a href="#news" aria-current="location">أخبار السوق</a>
+        <a href="#map">خريطة الأسعار</a>
+        <a href="#pricelog">إعلانات الأسعار</a>
+        <a href="#explorer">تاريخ السعر</a>
+        <a href="#launches">إطلاقات</a>
+        <a href="#calc">التقسيط</a>
+        <a href="#analysis">تحليلات</a>
+      </nav>
+      </div>
+      <div class="finder" role="search">
+        <label for="finder" class="sr-only">ابحث عن سعر سيارة</label>
+        <input id="finder" type="search" autocomplete="off" placeholder="سعر أي سيارة… اكتب الماركة أو الموديل" aria-controls="finderList" aria-expanded="false" aria-autocomplete="list">
+        <ul id="finderList" class="finder-list" role="listbox" hidden></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium unit directly below the navigation: framed, labelled, compact (one per page) -->
+  <aside class="leader wrap" id="leader" aria-label="إعلان"></aside>
+
+  <main id="main">
+    <!-- 1. First viewport: the week's market reading, the HENA index, and the live news wire -->
+    <section class="lead wrap" aria-labelledby="lead-h">
+      <div class="lead-text">
+        <p class="lead-kicker">قراءة السوق، الأسبوع الثاني من ديسمبر 2026</p>
+        <h1 id="lead-h">الخصومات تصل إلى الـ<bdi>SUV</bdi> المتوسطة، والسيدان اليابانية تصمد</h1>
+        <div class="lead-body" id="leadBody"></div>
+        <p class="lead-by">تحرير: ندى الشريف، محررة السوق. <button type="button" class="link" data-article="n1">اقرأ التحليل كاملاً</button></p>
+      </div>
+      <aside class="index" aria-labelledby="idx-h">
+        <h2 id="idx-h">مؤشر هينا لأسعار السيارات الجديدة</h2>
+        <p class="index-value" id="idxValue"></p>
+        <div class="index-chart" id="idxChart"></div>
+        <p class="index-sponsor" id="idxSponsor"></p>
+        <p class="index-how">يقيس متوسط سعر الفئة الأولى لـ<bdi class="num" id="idxCount"></bdi> موديلاً شائعاً، حيث يناير 2026 = <bdi class="num">100</bdi>. <span class="demo-inline">بيانات توضيحية للعرض.</span></p>
+      </aside>
+      <aside class="wire" aria-labelledby="wire-h">
+        <h2 id="wire-h">آخر الأخبار <span class="wire-live">تُحدَّث على مدار اليوم</span></h2>
+        <ol class="wire-list" id="wireList"></ol>
+        <a class="wire-all" href="#news">كل أخبار السوق</a>
+      </aside>
+    </section>
+
+    <!-- 2. Market news: Egypt, world, makers and dealers, launches, prices, EVs. Each item shows the price moves it touches -->
+    <section class="news wrap" id="news" aria-labelledby="news-h">
+      <header class="sec">
+        <div>
+          <h2 id="news-h">أخبار السوق</h2>
+          <p>كل خبر يذكر السيارات التي يخصها، وبجانبها حركة سعرها هذا الشهر.</p>
+        </div>
+        <div class="news-tabs" role="tablist" aria-label="أقسام الأخبار" id="newsTabs"></div>
+      </header>
+      <div class="news-grid">
+        <div class="news-feed" id="newsFeed" role="tabpanel" aria-labelledby="newsTabs"></div>
+        <aside class="vad" id="vadB" aria-label="إعلان"></aside>
+      </div>
+    </section>
+
+    <!-- 2. Price map: every car as a range from entry to top trim, on one shared price scale -->
+    <section class="map" id="map" aria-labelledby="map-h">
+      <div class="wrap">
+        <header class="sec">
+          <div>
+            <h2 id="map-h">خريطة الأسعار</h2>
+            <p>كل خط يمثل سيارة: يبدأ عند سعر الفئة الأولى وينتهي عند أعلى فئة. حدد ميزانيتك لترى ما يقع داخلها، واضغط على أي سيارة لترى تاريخ سعرها.</p>
+          </div>
+          <span data-demo></span>
+        </header>
+        <div class="map-tools">
+          <div class="seg-filter" role="group" aria-label="تصفية حسب الفئة" id="mapFilter"></div>
+          <div class="budget">
+            <label for="budget">ميزانيتي حتى</label>
+            <input type="range" id="budget" min="700000" max="3000000" step="50000" value="1500000" aria-describedby="budgetOut">
+            <output id="budgetOut" for="budget"></output>
+          </div>
+          <div class="sort" role="group" aria-label="الترتيب">
+            <button type="button" data-sort="price" aria-pressed="true">حسب السعر</button>
+            <button type="button" data-sort="move" aria-pressed="false">حسب حركة الشهر</button>
+          </div>
+        </div>
+        <p class="map-summary" id="mapSummary" aria-live="polite"></p>
+        <div class="ladder" id="ladder"></div>
+      </div>
+    </section>
+
+    <!-- 3b. Price announcements log + contextual dealer unit -->
+    <section class="plog wrap" id="pricelog" aria-labelledby="pl-h">
+      <header class="sec">
+        <div>
+          <h2 id="pl-h">إعلانات الأسعار والعروض</h2>
+          <p>آخر ما أعلنه الوكلاء من زيادات وتخفيضات وعروض، مرتبة من الأحدث. كل سطر يقود إلى الخبر.</p>
+        </div>
+        <span data-demo></span>
+      </header>
+      <div class="plog-grid">
+        <table class="plog-table" id="plogTable"></table>
+        <aside class="ctx-ad" id="ctxAd" aria-label="إعلان مرتبط"></aside>
+      </div>
+    </section>
+
+    <!-- 3. Movers -->
+    <section class="movers wrap" id="movers" aria-labelledby="mv-h">
+      <header class="sec">
+        <div>
+          <h2 id="mv-h">ماذا تحرك هذا الشهر</h2>
+          <p>الانخفاض خبر جيد للمشتري، والارتفاع ليس دائماً سيئاً. لكل حركة سطر يشرح سببها المرجّح.</p>
+        </div>
+        <span data-demo></span>
+      </header>
+      <div class="movers-grid">
+        <div><h3 class="mv-title">انخفضت</h3><ol class="mv-list" id="mvDown"></ol></div>
+        <div><h3 class="mv-title">ارتفعت أو ثبتت</h3><ol class="mv-list" id="mvUp"></ol></div>
+      </div>
+    </section>
+
+    <!-- 4. Price history explorer with market signals -->
+    <section class="explorer" id="explorer" aria-labelledby="ex-h">
+      <div class="wrap">
+        <header class="sec">
+          <div>
+            <h2 id="ex-h">تاريخ السعر وإشارات السوق</h2>
+            <p>اختر سيارة، وأضف أخرى للمقارنة. العلامات على الخط هي أحداث كتبنا عنها وقد تفسّر الحركة.</p>
+          </div>
+          <span data-demo></span>
+        </header>
+        <div class="ex-grid">
+          <div class="ex-main">
+            <div class="ex-pick">
+              <label>السيارة <select id="exA"></select></label>
+              <label>قارن مع <select id="exB"><option value="">بدون مقارنة</option></select></label>
+              <div class="ex-range" role="group" aria-label="المدة">
+                <button type="button" data-range="6" aria-pressed="false">6 أشهر</button>
+                <button type="button" data-range="12" aria-pressed="true">12 شهراً</button>
+              </div>
+            </div>
+            <div class="ex-chart" id="exChart"></div>
+            <ul class="ex-signals" id="exSignals"></ul>
+          </div>
+          <aside class="ex-side" id="exSide"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. Launches: new and upcoming models, one sponsored launch card clearly marked -->
+    <section class="launches wrap" id="launches" aria-labelledby="ln-h">
+      <header class="sec">
+        <div>
+          <h2 id="ln-h">إطلاقات جديدة وقادمة</h2>
+          <p>ما وصل إلى صالات العرض وما ينتظر الإعلان، مع السعر حين يكون معلناً.</p>
+        </div>
+      </header>
+      <div class="ln-grid" id="lnGrid"></div>
+    </section>
+
+    <!-- 5. Segment small multiples -->
+    <section class="segments wrap" id="segments" aria-labelledby="sg-h">
+      <header class="sec">
+        <div>
+          <h2 id="sg-h">الفئات على مدار العام</h2>
+          <p>متوسط سعر الفئة الأولى في كل فئة، والجملة تحته تلخّص ما حدث.</p>
+        </div>
+        <span data-demo></span>
+      </header>
+      <div class="sg-grid" id="sgGrid"></div>
+      <div class="brands" aria-labelledby="br-h">
+        <h3 id="br-h">الأسعار حسب الماركة</h3>
+        <div class="br-list" id="brList"></div>
+      </div>
+    </section>
+
+    <!-- 6. Sponsored installment calculator -->
+    <section class="calc" id="calc" aria-labelledby="calc-h">
+      <div class="wrap calc-in">
+        <div class="calc-copy">
+          <p class="calc-sponsor" id="calcSponsor"></p>
+          <h2 id="calc-h">كم سيكون قسطك الشهري؟</h2>
+          <p>احسب القسط التقريبي قبل أن تزور الوكيل. نسبة الفائدة هنا افتراضية لأغراض العرض، والجهة الراعية اسم خيالي.</p>
+        </div>
+        <form class="calc-form" id="calcForm">
+          <label class="cf">السيارة <select id="calcCar"></select></label>
+          <label class="cf">الفئة <select id="calcTrim"></select></label>
+          <label class="cf">المقدم <span class="cf-val" id="calcDownOut"></span><input type="range" id="calcDown" min="10" max="60" step="5" value="30"></label>
+          <fieldset class="cf cf-years"><legend>المدة</legend><div id="calcYears"></div></fieldset>
+          <div class="calc-out" aria-live="polite" id="calcOut"></div>
+          <button type="button" class="calc-cta" id="calcCta">اطلب عرض تمويل</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. Analysis -->
+    <section class="analysis wrap" id="analysis" aria-labelledby="an-h">
+      <header class="sec"><div><h2 id="an-h">تحليلات تشرح الأرقام</h2><p>كل تحليل يذكر السيارات التي يتحدث عنها وحركة أسعارها.</p></div></header>
+      <div class="an-grid" id="anGrid"></div>
+      <div class="ev-row" aria-labelledby="ev-h">
+        <h3 id="ev-h">كهربائية وتكنولوجيا</h3>
+        <ol class="ev-list" id="evList"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span data-logo="b-logo b-logo--foot" data-href="#top"></span>
+      <p>مؤشر السوق من هينا كارز. الأخبار والعناوين في هذا العرض توضيحية وليست أخباراً حقيقية. نموذج تصميم أولي: الأسعار والمؤشرات والإشارات والإعلانات فيه توضيحية، ولا تمثل بيانات رسمية من الوكلاء أو الشركات المصنعة.</p>
+      <nav aria-label="روابط التذييل"><a href="#top">منهجية المؤشر</a><a href="#top">أعلن معنا</a><a href="#top">سياسة التحرير والإعلان</a></nav>
+    </div>
+  </footer>
+
+  <script src="shared/js/data.js"></script>
+  <script src="shared/js/core.js"></script>
+  <script src="pages/market/b.js"></script>
+  <script src="shared/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>هينا كارز | الرئيسية: قصص السيارات في مصر</title>
+  <meta name="description" content="هينا كارز: أخبار السيارات وقصصها وأسعارها في مصر، في تجربة تحريرية تربط القصة بالسعر.">
+  <meta name="theme-color" content="#10302a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:site_name" content="هينا كارز HENA CARS">
+  <meta property="og:title" content="هينا كارز | الرئيسية: قصص السيارات في مصر">
+  <meta property="og:description" content="هينا كارز: أخبار السيارات وقصصها وأسعارها في مصر، في تجربة تحريرية تربط القصة بالسعر.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/css/fonts.css">
+  <link rel="stylesheet" href="shared/css/core.css">
+  <link rel="stylesheet" href="pages/home/a.css">
+  <link rel="stylesheet" href="shared/css/site-nav.css">
+  <link rel="stylesheet" href="shared/css/refine.css">
+  <link rel="stylesheet" href="shared/css/desktop.css">
+  <link rel="stylesheet" href="pages/home/a.responsive.css">
+  <link rel="stylesheet" href="shared/css/final.css">
+</head>
+<body data-concept="a" data-page="home" id="top">
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="mast">
+    <div class="mast-top wrap">
+      <p class="mast-date">الإثنين 14 ديسمبر 2026</p>
+      <p class="mast-issue">العدد الأسبوعي: موسم خفض الأسعار</p>
+      <div class="mast-tools">
+        <button type="button" class="tool" data-open-search>بحث في القصص والأسعار</button>
+        <a class="tool tool--solid" href="#newsletter">النشرة الأسبوعية</a>
+      </div>
+    </div>
+    <div class="mast-main wrap">
+      <span data-logo="a-logo" data-href="#top"></span>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="siteNav"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>القائمة</span></button>
+      <nav id="siteNav" class="mast-nav site-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" aria-current="page">الرئيسية</a>
+        <a href="#today">أخبار اليوم</a>
+        <a href="#industry">الوكلاء والإطلاقات</a>
+        <a href="#stories">القصص</a>
+        <a href="#drives">تجارب القيادة</a>
+        <a href="#ev">كهربائية</a>
+        <a href="#visual">مصوّر</a>
+        <a href="#prices">الأسعار</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="market.html">مؤشر السوق</a>
+        <a href="advisor.html">مستشار الاختيار</a>
+      </nav>
+    </div>
+    <div class="now wrap" aria-label="آخر الأخبار الآن">
+      <p class="now-label">الآن</p>
+      <p class="now-item" id="nowItem" aria-live="off"></p>
+      <div class="now-ctrl">
+        <button type="button" class="now-btn" data-now="prev" aria-label="الخبر السابق">→</button>
+        <button type="button" class="now-btn" data-now="pause" aria-pressed="false" aria-label="إيقاف تقليب الأخبار">❚❚</button>
+        <button type="button" class="now-btn" data-now="next" aria-label="الخبر التالي">←</button>
+      </div>
+      <a class="now-all" href="#today">كل أخبار اليوم</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Cover story carousel: cinematic, editorial-first, with a price lens entry -->
+    <section class="cover" aria-roledescription="carousel" aria-label="قصص الغلاف">
+      <div class="cover-stage" id="coverStage"></div>
+      <div class="cover-ui wrap">
+        <div class="cover-next" id="coverNext" role="tablist" aria-label="اختر قصة الغلاف"></div>
+        <div class="cover-ctrl">
+          <button type="button" class="cbtn" data-cover="prev" aria-label="القصة السابقة">→</button>
+          <button type="button" class="cbtn" data-cover="pause" aria-label="إيقاف التقليب التلقائي" aria-pressed="false">❚❚</button>
+          <button type="button" class="cbtn" data-cover="next" aria-label="القصة التالية">←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1b. Premium unit after the cover: keeps the cinematic first screen clean, framed as an ad -->
+    <aside class="premium wrap" id="premium" aria-label="إعلان"></aside>
+
+    <!-- 1c. Today's news: Egypt and the world side by side, with one vertical ad column -->
+    <section class="today wrap" id="today" aria-labelledby="today-h">
+      <header class="sec-head sec-head--row">
+        <div>
+          <h2 id="today-h">أخبار اليوم</h2>
+          <p>ما يحدث الآن في سوق السيارات في مصر وحول العالم، قبل القصص والقراءات الطويلة.</p>
+        </div>
+      </header>
+      <div class="today-grid">
+        <div class="today-col" aria-labelledby="today-eg"><h3 class="col-h" id="today-eg">مصر</h3><div id="todayEg"></div></div>
+        <div class="today-col" aria-labelledby="today-w"><h3 class="col-h" id="today-w">العالم</h3><div id="todayWorld"></div></div>
+        <aside class="vad-a" id="vadA" aria-label="إعلان"></aside>
+      </div>
+    </section>
+
+    <!-- 2. This week's stories: asymmetric spread, every story carries the prices it mentions -->
+    <section class="stories wrap" id="stories" aria-labelledby="stories-h">
+      <header class="sec-head">
+        <h2 id="stories-h">قصص هذا الأسبوع</h2>
+        <p>كل قصة تحمل أسعار السيارات التي تتحدث عنها. اضغط على أي سعر لتفتح عدسة السعر.</p>
+      </header>
+      <div class="stories-grid" id="storiesGrid"></div>
+    </section>
+
+    <!-- 2b. Manufacturers, dealers and launches; one sponsored launch, clearly framed -->
+    <section class="industry" id="industry" aria-labelledby="ind-h">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="ind-h">المصنعون والوكلاء والإطلاقات</h2>
+          <p>ما أعلنته الشركات والوكلاء في مصر، والطرازات التي وصلت أو في الطريق.</p>
+        </header>
+        <div class="ind-grid">
+          <div class="ind-makers"><h3 class="col-h">من الوكلاء والمصنعين</h3><ol id="indMakers"></ol></div>
+          <div class="ind-launch" id="indLaunch"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Long read: prices woven into the text as interactive mentions -->
+    <section class="longread" id="longread" aria-labelledby="lr-h">
+      <div class="wrap longread-in">
+        <figure class="lr-figure">
+          <img src="shared/img/sportage.jpg" alt="كيا سبورتاج" onerror="this.onerror=null;this.src='shared/img/placeholder.svg'">
+          <figcaption>من جلسة التصوير على طريق العين السخنة.</figcaption>
+        </figure>
+        <div class="lr-text">
+          <p class="lr-kicker">قراءة مطوّلة، 12 دقيقة</p>
+          <h2 id="lr-h">ثلاث عائلات، ثلاث سيارات، وميزانية واحدة</h2>
+          <p class="lr-by">بقلم ندى الشريف</p>
+          <div class="lr-body">
+            <p>حين جلسنا مع ثلاث عائلات من القاهرة والإسكندرية والمنصورة، كان السؤال نفسه يتكرر: ماذا تشتري بمليونين جنيه إذا كان في البيت طفلان وحقيبة سفر لا تُغلق؟ الإجابة لم تكن سيارة واحدة. عائلة أحمد اختارت <button type="button" class="pm" data-car="sportage">Kia Sportage</button> لأن الصيانة في مدينتهم أسهل، بينما توقفت عائلة مريم طويلاً أمام <button type="button" class="pm" data-car="tiggo7">Chery Tiggo 7 Pro</button> بعد أن انخفض سعره مرة أخرى هذا الشهر.</p>
+            <p>أما عائلة يوسف فقررت أن تؤجل الحسم، وتراقب <button type="button" class="pm" data-car="austral">Renault Austral</button> الهجينة الخفيفة، لأن الفارق في استهلاك الوقود في زحام المدينة قد يغطي جزءاً من فرق السعر خلال ثلاث سنوات.</p>
+          </div>
+          <blockquote class="lr-quote">«لم نشترِ سيارة، اشترينا خمس سنوات من المشاوير»</blockquote>
+          <button type="button" class="lr-more" data-article="n1">اقرأ القصة كاملة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Brand showcase: a full-width cinematic ad break, framed so it can never be mistaken for editorial -->
+    <aside class="showcase" aria-label="إعلان" id="showcase"></aside>
+
+    <!-- 5. Sponsored section: test drives, sponsorship is declared at section level -->
+    <section class="drives" id="drives" aria-labelledby="drives-h">
+      <div class="wrap">
+        <header class="sec-head sec-head--row">
+          <div>
+            <h2 id="drives-h">تجارب القيادة</h2>
+            <p>جربنا السيارة قبل أن نكتب عنها. التقييمات من فريق التحرير، والرعاية لا تؤثر عليها.</p>
+          </div>
+          <div class="sponsor-slot" id="drivesSponsor"></div>
+        </header>
+        <div class="drives-rail" id="drivesRail" tabindex="0" aria-label="بطاقات تجارب القيادة، استخدم الأسهم للتمرير"></div>
+        <div class="rail-ctrl">
+          <button type="button" class="cbtn cbtn--ink" data-rail="prev" aria-label="السابق">→</button>
+          <button type="button" class="cbtn cbtn--ink" data-rail="next" aria-label="التالي">←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. EVs and technology -->
+    <section class="ev wrap" id="ev" aria-labelledby="ev-h">
+      <header class="sec-head sec-head--row">
+        <div>
+          <h2 id="ev-h">كهربائية وتكنولوجيا</h2>
+          <p>الشحن، والبطاريات، والأنظمة الذكية: ما يهم السائق المصري منها الآن.</p>
+        </div>
+      </header>
+      <div class="ev-grid" id="evGrid"></div>
+    </section>
+
+    <!-- 6. Visual stories: tap-through photo stories that work offline -->
+    <section class="visual" id="visual" aria-labelledby="visual-h">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 id="visual-h">قصص مصوّرة</h2>
+          <p>دقيقة واحدة لكل قصة. اضغط للمشاهدة، وتنقل بالأسهم.</p>
+        </header>
+        <div class="visual-row" id="visualRow"></div>
+        <div class="video-strip" id="videoStrip"></div>
+      </div>
+    </section>
+
+    <!-- 6b. Section-break ad between the visual section and the price pages -->
+    <aside class="sbreak wrap" id="sbreak" aria-label="إعلان"></aside>
+
+    <!-- 6c. Price bulletin: today's announcements, written as a short news brief -->
+    <section class="bulletin wrap" aria-labelledby="bl-h">
+      <header class="sec-head sec-head--row">
+        <div>
+          <h2 id="bl-h">نشرة الأسعار</h2>
+          <p>آخر الزيادات والتخفيضات والعروض كما أعلنها الوكلاء. اضغط على السيارة لتفتح عدسة السعر.</p>
+        </div>
+        <p class="pg-note">بيانات <strong>توضيحية</strong> للعرض.</p>
+      </header>
+      <ol class="bl-list" id="blList"></ol>
+    </section>
+
+    <!-- 7. Price guide: the deeper price layer, organised like a magazine index -->
+    <section class="pguide wrap" id="prices" aria-labelledby="pg-h">
+      <header class="sec-head sec-head--row">
+        <div>
+          <h2 id="pg-h">دليل الأسعار في هذا العدد</h2>
+          <p>كل السيارات التي كتبنا عنها، مرتبة حسب الماركة. اختر موديلاً لترى فئاته وتاريخ سعره.</p>
+        </div>
+        <p class="pg-note">الأسعار في هذا العرض <strong>توضيحية</strong> وليست أسعاراً رسمية.</p>
+      </header>
+      <div class="pg-body">
+        <div class="pg-brands" id="pgBrands" role="tablist" aria-label="الماركات" aria-orientation="vertical"></div>
+        <div class="pg-models" id="pgModels" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 8. Most read + sponsored content + newsletter -->
+    <section class="tail wrap" aria-label="الأكثر قراءة ومحتوى إضافي">
+      <div class="popular" id="popular">
+        <h2>الأكثر قراءة هذا الأسبوع</h2>
+        <ol class="pop-list" id="popList"></ol>
+      </div>
+      <div class="native" id="native"></div>
+      <form class="newsletter" id="newsletter" novalidate>
+        <h2>النشرة الأسبوعية</h2>
+        <p>صباح كل خميس: أهم القصص، وأكبر تغيرات الأسعار، وتجربة قيادة واحدة نرشحها لك.</p>
+        <label class="sr-only" for="nlEmail">البريد الإلكتروني</label>
+        <input id="nlEmail" type="email" dir="ltr" placeholder="name@example.com" required>
+        <button type="submit">اشترك</button>
+        <p class="nl-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span data-logo="a-logo a-logo--foot" data-href="#top"></span>
+      <p>هينا كارز: منصة عربية لأخبار السيارات في مصر. هذه الصفحة نموذج تصميم أولي، وكل الأسعار والأخبار والإعلانات فيها توضيحية وليست حقيقية.</p>
+      <nav aria-label="روابط التذييل"><a href="#top">عن المنصة</a><a href="#top">أعلن معنا</a><a href="#top">سياسة التحرير والإعلان</a><a href="#top">تواصل معنا</a></nav>
+    </div>
+  </footer>
+
+  <!-- Price lens drawer -->
+  <aside class="lens" id="lens" aria-hidden="true" aria-label="عدسة السعر"></aside>
+
+  <!-- Search overlay -->
+  <div class="search" id="search" hidden>
+    <div class="search-in wrap">
+      <label for="searchInput" class="search-label">ابحث في القصص والأسعار</label>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="اكتب اسم سيارة أو موضوع، مثل: توسان، كهربائية، عائلة">
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+      <button type="button" class="search-close" data-close-search>إغلاق البحث</button>
+    </div>
+  </div>
+
+  <script src="shared/js/data.js"></script>
+  <script src="shared/js/core.js"></script>
+  <script src="pages/home/a.js"></script>
+  <script src="shared/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/*
+ * HENA CARS V4 — homepage (Concept A) across screen sizes.
+ * The 1440 and 1920 layouts are the reference and are not touched here: every rule below sits in a
+ * max-width query. Content order and content are unchanged; grids reflow, nothing is removed.
+ * Breakpoints follow the content: 1279 (small laptop), 1099 (tablet landscape, menu button),
+ * 899 (tablet portrait), 599 (phone).
+ */
+
+/* ---------- Small laptop ---------- */
+@media (max-width: 1279.98px) {
+  .mast-main { gap: 28px; }
+  .mast-nav { gap: 20px; }
+  .today-grid { grid-template-columns: 1fr 1fr 260px; gap: 36px; }
+  .stories-grid { gap: 40px; }
+  .longread-in { gap: 48px; }
+  .tail { gap: 40px; }
+  .pg-body { gap: 32px; }
+}
+
+/* ---------- Tablet landscape ---------- */
+@media (max-width: 1099.98px) {
+  .mast-main { height: 68px; }
+  .today-grid { grid-template-columns: 1fr 1fr; }
+  .today-grid .vad-a { grid-column: 1 / -1; position: static; }
+  .vad-a-in { display: grid; grid-template-columns: 200px 1fr; gap: 6px 22px; align-items: start; }
+  .vad-a-in > :first-child { grid-column: 1 / -1; }
+  .vad-a-img { grid-row: span 4; margin-top: 0; }
+  .ind-launch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .drives-rail { grid-auto-columns: calc((100% - 2 * 24px) / 2.3); gap: 24px; }
+  .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .visual-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 30%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 10px; }
+  .visual-row > * { scroll-snap-align: start; }
+  .video-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .bl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-models { grid-template-columns: 1fr; }
+  .tail { grid-template-columns: 1fr 1fr; }
+  .tail > :first-child { grid-column: 1 / -1; }
+  .premium .pr-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .premium .pr-actions { grid-column: 1 / -1; grid-template-columns: auto auto; justify-content: start; padding: 0 clamp(28px, 2.6vw, 48px) 28px; }
+  .sbreak { grid-template-columns: 240px 1fr auto; padding: 0 0 0 24px; }
+  .sbreak > .ad-label, .sbreak > :first-child { grid-column: 1 / -1; padding: 14px 24px 0; }
+  .sb-img { width: 240px; }
+  .lens { width: min(520px, 100%); }
+}
+
+/* ---------- Tablet portrait ---------- */
+@media (max-width: 899.98px) {
+  .sec-head--row { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .cover { height: 600px; }
+  .cover-copy { width: auto; inset-inline: var(--gut); bottom: 116px; }
+  .cover-lens { top: 24px; bottom: auto; min-width: 0; padding: 12px 16px; }
+  .stories-grid { grid-template-columns: 1fr; }
+  .st-side { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .st-side .story { grid-template-columns: 1fr; gap: 14px; }
+  .st-side .st-img { aspect-ratio: 16 / 10; }
+  .ind-makers ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .longread { padding: 72px 0; }
+  .longread-in { grid-template-columns: 1fr; gap: 36px; }
+  .lr-figure img { aspect-ratio: 4 / 3; }
+  .sc-body { height: 520px; }
+  .sc-copy { left: var(--gut); right: var(--gut); width: auto; bottom: 48px; }
+  .sc-body::after { background: linear-gradient(to top, rgb(0 0 0 / 0.78), transparent 75%); }
+  .visual-row { grid-auto-columns: 42%; }
+  .pg-body { grid-template-columns: 1fr; }
+  .pg-brands { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: thin; }
+  .pg-b { flex: none; width: auto; }
+  .premium .pr-body { grid-template-columns: 1fr; }
+  .premium .pr-media { aspect-ratio: 16 / 9; }
+  .premium .pr-media::after { background: linear-gradient(to top, #18191b 0%, rgb(24 25 27 / 0) 45%); }
+  .premium .pr-img { width: 100%; height: 100%; }
+  .sbreak { grid-template-columns: 1fr; padding: 0 0 22px; gap: 16px; margin-block: 64px 0; }
+  .sbreak > * { padding-inline: 22px; }
+  .sb-img { width: 100%; height: 180px; padding: 0 !important; }
+  .foot-in { grid-template-columns: 1fr; gap: 20px; }
+  .foot nav { flex-wrap: wrap; gap: 10px 20px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 599.98px) {
+  body { font-size: 17px; }
+  .mast-main { height: 62px; gap: 12px; }
+  .mast-top { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 4px 14px; }
+  .mast-issue { flex-basis: 100%; order: 3; }
+  .mast-tools { margin-inline-start: auto; }
+  .mast-tools .tool { padding-inline: 10px; font-size: 13px; }
+  .now { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 6px 12px; }
+  .now-item { order: 3; flex-basis: 100%; font-size: 15px; }
+  .now-all { margin-inline-start: auto; }
+
+  .cover { height: 560px; }
+  .cover-title { font-size: clamp(26px, 7vw, 32px); line-height: 1.45; }
+  .cover-copy { bottom: 92px; }
+  .cover-lens .cl-name { font-size: 17px; }
+  .cover-lens .cl-price { font-size: 18px; }
+  .cover-ui { height: 72px; gap: 12px; }
+  .cn { font-size: 0; padding-inline-end: 10px; }
+  .cn b { font-size: 12.5px; }
+
+  .sec-head { margin-bottom: 24px; }
+  .sec-head h2 { font-size: 28px; }
+  .today, .industry { padding: 48px 0; }
+  .stories, .drives, .visual, .pguide, .ev, .bulletin { padding: 64px 0; }
+  .today-grid { grid-template-columns: 1fr; gap: 28px; }
+  .vad-a-in { grid-template-columns: 1fr; }
+  .vad-a-img { grid-row: auto; margin-top: 10px; }
+  .st-lead .st-title { font-size: 24px; }
+  .st-side { grid-template-columns: 1fr; }
+  .st-side .story { grid-template-columns: 112px 1fr; }
+  .st-side .st-img { aspect-ratio: 1; }
+  .ind-makers ol, .ind-launch, .ev-grid, .video-strip, .bl-list { grid-template-columns: 1fr; }
+  .lr-text h2 { font-size: 30px; }
+  .lr-quote { font-size: 24px; }
+  .sc-body { height: 500px; }
+  .sc-headline { font-size: 28px; }
+  .drives-rail { grid-auto-columns: 84%; gap: 16px; }
+  .visual-row { grid-auto-columns: 62%; gap: 14px; }
+  .vid { grid-template-columns: 120px 1fr; }
+  .pg-row { grid-template-columns: 88px 1fr auto; gap: 12px; }
+  .pg-row img, .pg-row .zc { width: 88px; }
+  .tail { grid-template-columns: 1fr; padding: 48px 0 72px; }
+  .lens-specs { grid-template-columns: repeat(2, 1fr); }
+  .lens-cta { grid-template-columns: 1fr; }
+  .search input { font-size: 30px; }
+  .search-in { padding: 56px 0 40px; }
+  .sr-item { grid-template-columns: 64px 1fr auto; gap: 12px; }
+}
